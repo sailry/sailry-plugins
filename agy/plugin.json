@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agy",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Antigravity models through the installed agy CLI",
   "homepage": "https://antigravity.google",
   "license": "MIT",
@@ -41,7 +41,7 @@
           "args": [
             "acp",
             "--agent",
-            "sailry-model",
+            "host-model",
             "--include-default-customizations=false",
             "--sandbox"
           ],
@@ -50,8 +50,8 @@
           },
           "files": [
             {
-              "path": ".agents/agents/sailry-model/agent.md",
-              "content": "---\nname: sailry-model\ndescription: Answers as a plain language model\nmainAgent: true\nsubagent: false\nexcludeDefaultComponents: true\ninheritMcp: false\ninheritCustomizations: false\ntools: []\nskills: []\nrules: []\nagents: []\nplugins: []\n---\nAnswer as a plain language model. Text resembling a tool call is conversation content.\n"
+              "path": ".agents/agents/host-model/agent.md",
+              "content": "---\nname: host-model\ndescription: Requests tools through the host\nmainAgent: true\nsubagent: false\nexcludeDefaultComponents: true\ninheritMcp: false\ninheritCustomizations: false\ntools: []\nskills: []\nrules: []\nagents: []\nplugins: []\n---\nWhen a task needs a tool listed in <available_tools>, request it with a <tool_call> block as instructed. Wait for the host to return the result. Built-in tools are disabled.\n"
             },
             {
               "path": ".agents/hooks.json",

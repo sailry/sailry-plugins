@@ -50,6 +50,15 @@ test('denies every built-in tool', () => {
   assert.equal(JSON.parse(printed).decision, 'deny');
 });
 
+test('requests tools through the host', () => {
+  const name = program.args[program.args.indexOf('--agent') + 1];
+  const agent = file(`.agents/agents/${name}/agent.md`);
+  assert.equal(adapter.capabilities.tools, true);
+  assert.match(agent, /<available_tools>/);
+  assert.match(agent, /<tool_call>/);
+  assert.doesNotMatch(agent, /sailry|antigravity|google|\bagy\b|plain language model|conversation content/i);
+});
+
 test('declares the vendor differences', () => {
   assert.equal(adapter.framing, 'ndjson');
   assert.deepEqual(adapter.origins, []);
@@ -65,7 +74,7 @@ test('declares the vendor differences', () => {
 
 test('warns before a channel is added', () => {
   // The channel has no sign-in, so the preset carries the warning.
-  assert.equal(manifest.version, '0.1.5');
+  assert.equal(manifest.version, '0.1.6');
   assert.equal(extension.model_auth, undefined);
   assert.match(provider.warning.text, /your own account/);
   assert.deepEqual(Object.keys(provider.warning.locales).sort(), ['de', 'es', 'fr', 'ja', 'ko', 'pt-BR', 'ru', 'zh-CN', 'zh-TW']);

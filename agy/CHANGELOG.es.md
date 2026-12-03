@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.6
+
+- El modelo puede solicitar las herramientas que ofrece la aplicación aunque sus herramientas integradas estén desactivadas.
+
 ## 0.1.5
 
 - Una llamada a herramienta mal formada se repara cuando es posible o se vuelve a pedir hasta dos veces en la misma sesión antes de que falle la respuesta.

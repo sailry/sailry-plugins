@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.6
+
+- The model now requests tools listed by the host even though its built-in tools are disabled.
+
 ## 0.1.5
 
 - A malformed tool call is repaired where possible or asked for again in the same session, up to twice, before the reply fails.

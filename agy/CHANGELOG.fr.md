@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.6
+
+- Le modèle peut demander les outils proposés par l’application même lorsque ses outils intégrés sont désactivés.
+
 ## 0.1.5
 
 - Un appel d’outil mal formé est réparé si possible ou redemandé jusqu’à deux fois dans la même session avant l’échec de la réponse.

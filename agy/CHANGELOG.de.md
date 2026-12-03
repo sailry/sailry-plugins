@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.6
+
+- Das Modell kann die vom Host aufgeführten Werkzeuge anfordern, auch wenn seine integrierten Werkzeuge deaktiviert sind.
+
 ## 0.1.5
 
 - Ein fehlerhafter Werkzeugaufruf wird nach Möglichkeit repariert oder bis zu zweimal in derselben Sitzung erneut angefordert, bevor die Antwort fehlschlägt.

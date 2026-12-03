@@ -10,7 +10,7 @@ Client Protocol route talks to it. It contains no script. The Node starts
 `agy acp` on demand, stops it when idle, and kills it when the package is
 disabled or removed.
 
-- The program directory holds a project agent (`.agents/agents/sailry-model`)
+- The program directory holds a project agent (`.agents/agents/host-model`)
   with no tools, skills, rules, plugins or inherited MCP servers, and a hook
   that denies every built-in tool. The Node also refuses every permission
   request, offers no file or terminal capability and passes no MCP server.

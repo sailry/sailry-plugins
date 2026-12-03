@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.6
+
+- O modelo pode solicitar as ferramentas oferecidas pelo aplicativo mesmo com as ferramentas internas desativadas.
+
 ## 0.1.5
 
 - Uma chamada de ferramenta malformada é corrigida quando possível ou pedida novamente até duas vezes na mesma sessão antes de a resposta falhar.
