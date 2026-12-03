@@ -273,7 +273,7 @@
       "versions": [
         {
           "version": "0.1.6",
-          "commit": "8506dc60382709a5098bbaa6a9167ec28e1283d4",
+          "commit": "c032ef93a8679ef8229c346b1b818dacfbbf98b3",
           "api_version": "v1",
           "min_sailry_version": "0.2.12",
           "release_notes": {
