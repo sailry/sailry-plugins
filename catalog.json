@@ -140,7 +140,7 @@
       "manifest": {
         "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         "name": "agy",
-        "version": "0.1.6",
+        "version": "0.1.7",
         "description": "Antigravity models through the installed agy CLI",
         "homepage": "https://antigravity.google",
         "license": "MIT",
@@ -197,6 +197,19 @@
                     "content": "{\n  \"block-built-in-tools\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"*\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"printf '%s\\\\n' '{\\\"decision\\\":\\\"deny\\\",\\\"reason\\\":\\\"Built-in tools are disabled.\\\"}'\",\n            \"timeout\": 5\n          }\n        ]\n      }\n    ]\n  }\n}\n"
                   }
                 ]
+              },
+              {
+                "id": "usage",
+                "command": "agy",
+                "args": [
+                  "-p",
+                  "/usage",
+                  "--output-format",
+                  "json"
+                ],
+                "env": {
+                  "AGY_CLI_DISABLE_AUTO_UPDATE": "true"
+                }
               }
             ],
             "model_adapters": [
@@ -261,7 +274,45 @@
                   }
                 }
               }
-            ]
+            ],
+            "ui": [
+              {
+                "id": "usage",
+                "slot": "footer",
+                "kind": "metric",
+                "label": {
+                  "label": "Antigravity",
+                  "locales": {
+                    "zh-CN": "Antigravity"
+                  }
+                },
+                "icon": "gauge",
+                "order": 0
+              },
+              {
+                "id": "provider_usage",
+                "slot": "provider",
+                "kind": "metric",
+                "label": {
+                  "label": "Antigravity",
+                  "locales": {
+                    "zh-CN": "Antigravity"
+                  }
+                },
+                "icon": "gauge",
+                "order": 0
+              }
+            ],
+            "desktop": {
+              "ui_shared": true,
+              "ui_entry": "dev.sailry.platform/desktop/footer.js",
+              "resources": [
+                "dev.sailry.platform/desktop/footer.js",
+                "dev.sailry.platform/desktop/providers.js",
+                "dev.sailry.platform/desktop/usage.js",
+                "dev.sailry.platform/desktop/visibility.js"
+              ]
+            }
           }
         }
       },
@@ -271,6 +322,18 @@
         "process.run"
       ],
       "versions": [
+        {
+          "version": "0.1.7",
+          "commit": "c0615fb43b7a6d17ea301b004be21700f0e5aaf3",
+          "api_version": "v1",
+          "min_sailry_version": "0.2.12",
+          "release_notes": {
+            "text": "- Query and display Antigravity account usage directly from the plugin in Models settings and the conversation footer.",
+            "locales": {
+              "zh-CN": "- 由插件自身查询并展示 Antigravity 账号用量（支持模型设置页与会话底部用量栏）。"
+            }
+          }
+        },
         {
           "version": "0.1.6",
           "commit": "c032ef93a8679ef8229c346b1b818dacfbbf98b3",
@@ -413,17 +476,9 @@
         }
       ],
       "release_notes": {
-        "text": "- The model now requests tools listed by the host even though its built-in tools are disabled.",
+        "text": "- Query and display Antigravity account usage directly from the plugin in Models settings and the conversation footer.",
         "locales": {
-          "zh-CN": "- 明确区分宿主提供的工具和已禁用的内置工具，减少模型在续聊时误报无工具的情况。",
-          "zh-TW": "- 明確區分主程式提供的工具和已停用的內建工具，減少模型在對話中誤報沒有工具的情況。",
-          "ja": "- 内蔵ツールが無効でも、ホストが提示したツールを要求できることをモデルに明示しました。",
-          "ko": "- 내장 도구가 비활성화되어 있어도 호스트가 제공하는 도구를 요청할 수 있음을 모델에 명시했습니다.",
-          "fr": "- Le modèle peut demander les outils proposés par l’application même lorsque ses outils intégrés sont désactivés.",
-          "de": "- Das Modell kann die vom Host aufgeführten Werkzeuge anfordern, auch wenn seine integrierten Werkzeuge deaktiviert sind.",
-          "es": "- El modelo puede solicitar las herramientas que ofrece la aplicación aunque sus herramientas integradas estén desactivadas.",
-          "pt-BR": "- O modelo pode solicitar as ferramentas oferecidas pelo aplicativo mesmo com as ferramentas internas desativadas.",
-          "ru": "- Модели явно указано, что она может запрашивать инструменты приложения, даже когда её встроенные инструменты отключены."
+          "zh-CN": "- 由插件自身查询并展示 Antigravity 账号用量（支持模型设置页与会话底部用量栏）。"
         }
       }
     },
@@ -8680,8 +8735,8 @@
       "manifest": {
         "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         "name": "openai-auth",
-        "version": "0.1.7",
-        "description": "Sign in to use ChatGPT models",
+        "version": "0.1.8",
+        "description": "Sign in to ChatGPT to use subscription models",
         "license": "Apache-2.0",
         "extensions": {
           "dev.sailry.platform": {
@@ -8693,21 +8748,21 @@
               "credentials.inspect"
             ],
             "display": {
-              "label": "ChatGPT OAuth / SIWC",
+              "label": "ChatGPT OAuth",
               "icon": "ailogo:openai"
             },
             "description": {
-              "label": "Sign in to use ChatGPT models",
+              "label": "Sign in to ChatGPT to use subscription models",
               "locales": {
-                "zh-CN": "登录并使用 ChatGPT 模型",
-                "zh-TW": "登入並使用 ChatGPT 模型",
-                "de": "Bei ChatGPT anmelden und Modelle nutzen",
-                "es": "Inicia sesión para usar modelos de ChatGPT",
-                "fr": "Se connecter pour utiliser les modèles ChatGPT",
-                "ja": "ログインして ChatGPT モデルを利用",
-                "ko": "로그인하여 ChatGPT 모델 사용",
-                "pt-BR": "Entre para usar os modelos ChatGPT",
-                "ru": "Войдите, чтобы использовать модели ChatGPT"
+                "zh-CN": "登录 ChatGPT 使用订阅模型",
+                "zh-TW": "登入 ChatGPT 使用訂閱模型",
+                "de": "Bei ChatGPT anmelden, um Abo-Modelle zu nutzen",
+                "es": "Inicia sesión en ChatGPT para usar los modelos de suscripción",
+                "fr": "Se connecter à ChatGPT pour utiliser les modèles d'abonnement",
+                "ja": "ChatGPT にログインしてサブスクリプションモデルを利用",
+                "ko": "ChatGPT에 로그인하여 구독 모델 사용",
+                "pt-BR": "Entre no ChatGPT para usar os modelos de assinatura",
+                "ru": "Войдите в ChatGPT для использования моделей подписки"
               }
             },
             "category": "data",
@@ -8952,6 +9007,18 @@
       ],
       "versions": [
         {
+          "version": "0.1.8",
+          "commit": "64e277b3bfe5afc2a524a5af0d237ab546ede3e2",
+          "api_version": "v1",
+          "min_sailry_version": "0.1.6",
+          "release_notes": {
+            "text": "- Rename display label to ChatGPT OAuth and clarify subscription model description",
+            "locales": {
+              "zh-CN": "- 将插件显示名称调整为 ChatGPT OAuth，并优化订阅模型说明"
+            }
+          }
+        },
+        {
           "version": "0.1.7",
           "commit": "d19674b1a417ded606f01ab191da78530bc4e117",
           "api_version": "v1",
@@ -9027,9 +9094,9 @@
         }
       ],
       "release_notes": {
-        "text": "- Declare ChatGPT OAuth and ChatGPT SIWC model provider presets directly in the plugin",
+        "text": "- Rename display label to ChatGPT OAuth and clarify subscription model description",
         "locales": {
-          "zh-CN": "- 由插件自身声明 ChatGPT OAuth 与 ChatGPT SIWC 模型渠道预设"
+          "zh-CN": "- 将插件显示名称调整为 ChatGPT OAuth，并优化订阅模型说明"
         }
       }
     },
