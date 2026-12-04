@@ -16,7 +16,7 @@ function codexTokens(body=token,overrides={}) {
 
 test('keeps the two account protocols distinct',async()=>{
   const manifest=JSON.parse(await readFile(new URL('../plugin.json',import.meta.url),'utf8'));
-  assert.equal(manifest.version,'0.1.7');
+  assert.equal(manifest.version,'0.1.8');
   const extension=manifest.extensions['dev.sailry.platform'];
   assert.ok(extension.actions.includes('models.provide'));
   assert.deepEqual(extension.model_providers.map(item=>item.id),['chat-gpt-oauth','chat-gpt']);

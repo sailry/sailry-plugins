@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openai-auth",
-  "version": "0.1.7",
-  "description": "Sign in to use ChatGPT models",
+  "version": "0.1.8",
+  "description": "Sign in to ChatGPT to use subscription models",
   "license": "Apache-2.0",
   "extensions": {
     "dev.sailry.platform": {
@@ -14,21 +14,21 @@
         "credentials.inspect"
       ],
       "display": {
-        "label": "ChatGPT OAuth / SIWC",
+        "label": "ChatGPT OAuth",
         "icon": "ailogo:openai"
       },
       "description": {
-        "label": "Sign in to use ChatGPT models",
+        "label": "Sign in to ChatGPT to use subscription models",
         "locales": {
-          "zh-CN": "登录并使用 ChatGPT 模型",
-          "zh-TW": "登入並使用 ChatGPT 模型",
-          "de": "Bei ChatGPT anmelden und Modelle nutzen",
-          "es": "Inicia sesión para usar modelos de ChatGPT",
-          "fr": "Se connecter pour utiliser les modèles ChatGPT",
-          "ja": "ログインして ChatGPT モデルを利用",
-          "ko": "로그인하여 ChatGPT 모델 사용",
-          "pt-BR": "Entre para usar os modelos ChatGPT",
-          "ru": "Войдите, чтобы использовать модели ChatGPT"
+          "zh-CN": "登录 ChatGPT 使用订阅模型",
+          "zh-TW": "登入 ChatGPT 使用訂閱模型",
+          "de": "Bei ChatGPT anmelden, um Abo-Modelle zu nutzen",
+          "es": "Inicia sesión en ChatGPT para usar los modelos de suscripción",
+          "fr": "Se connecter à ChatGPT pour utiliser les modèles d'abonnement",
+          "ja": "ChatGPT にログインしてサブスクリプションモデルを利用",
+          "ko": "ChatGPT에 로그인하여 구독 모델 사용",
+          "pt-BR": "Entre no ChatGPT para usar os modelos de assinatura",
+          "ru": "Войдите в ChatGPT для использования моделей подписки"
         }
       },
       "category": "data",

@@ -1,3 +1,7 @@
+## 0.1.8
+
+- Rename display label to ChatGPT OAuth and clarify subscription model description
+
 ## 0.1.7
 
 - Declare ChatGPT OAuth and ChatGPT SIWC model provider presets directly in the plugin
