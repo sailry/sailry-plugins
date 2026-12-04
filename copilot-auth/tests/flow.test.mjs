@@ -34,8 +34,11 @@ const grant = {kind: 'copilot', access: 'session-token', github: 'github-token',
 
 test('declares the device flow and the native credential', async () => {
   const manifest = JSON.parse(await readFile(new URL('../plugin.json', import.meta.url), 'utf8'));
-  assert.equal(manifest.version, '0.1.2');
-  const [declaration] = manifest.extensions['dev.sailry.platform'].model_auth;
+  assert.equal(manifest.version, '0.1.3');
+  const extension = manifest.extensions['dev.sailry.platform'];
+  assert.ok(extension.actions.includes('models.provide'));
+  assert.deepEqual(extension.model_providers.map(item => item.id), ['copilot', 'copilot-responses']);
+  const [declaration] = extension.model_auth;
   assert.match(declaration.warning.text, /GitHub's terms/);
   assert.deepEqual(Object.keys(declaration.warning.locales).sort(), ['de', 'es', 'fr', 'ja', 'ko', 'pt-BR', 'ru', 'zh-CN', 'zh-TW']);
   for (const text of [declaration.warning.text, ...Object.values(declaration.warning.locales)]) {

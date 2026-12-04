@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openai-auth",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Sign in to use ChatGPT models",
   "license": "Apache-2.0",
   "extensions": {
@@ -9,6 +9,7 @@
       "api_version": "v1",
       "scope": "host",
       "actions": [
+        "models.provide",
         "models.authenticate",
         "credentials.inspect"
       ],
@@ -32,6 +33,102 @@
       },
       "category": "data",
       "tint": "teal",
+      "model_providers": [
+        {
+          "id": "chat-gpt-oauth",
+          "name": "ChatGPT OAuth",
+          "locales": {
+            "en": "ChatGPT OAuth",
+            "ja": "ChatGPT OAuth",
+            "ru": "ChatGPT OAuth",
+            "fr": "ChatGPT OAuth",
+            "zh-TW": "ChatGPT OAuth",
+            "pt-BR": "ChatGPT OAuth",
+            "es": "ChatGPT OAuth",
+            "ko": "ChatGPT OAuth",
+            "de": "ChatGPT OAuth"
+          },
+          "logo": "icons/providers/openai.svg",
+          "description": null,
+          "homepage": null,
+          "key_url": null,
+          "badge": null,
+          "brand": "openai",
+          "brand_display": {
+            "label": "OpenAI",
+            "locales": {
+              "zh-CN": "OpenAI"
+            }
+          },
+          "offered": true,
+          "routes": [
+            {
+              "protocol": "openai-responses",
+              "endpoint": "https://chatgpt.com/backend-api/codex",
+              "region": null,
+              "product": null
+            }
+          ],
+          "auth": {
+            "kind": "builtin",
+            "data": {
+              "authentication": "chat_gpt_oauth"
+            }
+          },
+          "models": {
+            "kind": "discover"
+          },
+          "policies": [],
+          "products": []
+        },
+        {
+          "id": "chat-gpt",
+          "name": "ChatGPT SIWC",
+          "locales": {
+            "en": "ChatGPT SIWC",
+            "ja": "ChatGPT SIWC",
+            "ru": "ChatGPT SIWC",
+            "fr": "ChatGPT SIWC",
+            "zh-TW": "ChatGPT SIWC",
+            "pt-BR": "ChatGPT SIWC",
+            "es": "ChatGPT SIWC",
+            "ko": "ChatGPT SIWC",
+            "de": "ChatGPT SIWC"
+          },
+          "logo": "icons/providers/openai.svg",
+          "description": null,
+          "homepage": null,
+          "key_url": null,
+          "badge": null,
+          "brand": "openai",
+          "brand_display": {
+            "label": "OpenAI",
+            "locales": {
+              "zh-CN": "OpenAI"
+            }
+          },
+          "offered": false,
+          "routes": [
+            {
+              "protocol": "openai-responses",
+              "endpoint": "https://api.openai.com/v1",
+              "region": null,
+              "product": null
+            }
+          ],
+          "auth": {
+            "kind": "builtin",
+            "data": {
+              "authentication": "chat_gpt"
+            }
+          },
+          "models": {
+            "kind": "discover"
+          },
+          "policies": [],
+          "products": []
+        }
+      ],
       "model_auth": [
         {
           "id": "siwc",

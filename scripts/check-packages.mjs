@@ -93,6 +93,7 @@ export function checkPackage(manifest) {
     ]),
   ];
   if (pure.some(script => !script || typeof script.entry !== 'string')) throw new Error('Model translations must declare a script');
+  if (extension.model_providers?.length && !extension.actions.includes('models.provide')) throw new Error('Model providers require models.provide');
   if (extension.model_adapters?.length && !extension.actions.includes('models.provide')) throw new Error('Model adapters require models.provide');
   distinct((extension.programs ?? []).map(program => program.id), 'Programs');
   if (extension.programs?.length && !extension.actions.includes('process.run')) throw new Error('Programs require process.run');

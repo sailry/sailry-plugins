@@ -1,3 +1,7 @@
+## 0.1.3
+
+- Declare GitHub Copilot model provider presets directly in the plugin
+
 ## 0.1.2
 
 - Preserve the provider token's real expiration time; the host controls refresh timing

@@ -16,8 +16,11 @@ function codexTokens(body=token,overrides={}) {
 
 test('keeps the two account protocols distinct',async()=>{
   const manifest=JSON.parse(await readFile(new URL('../plugin.json',import.meta.url),'utf8'));
-  assert.equal(manifest.version,'0.1.6');
-  const declarations=manifest.extensions['dev.sailry.platform'].model_auth;
+  assert.equal(manifest.version,'0.1.7');
+  const extension=manifest.extensions['dev.sailry.platform'];
+  assert.ok(extension.actions.includes('models.provide'));
+  assert.deepEqual(extension.model_providers.map(item=>item.id),['chat-gpt-oauth','chat-gpt']);
+  const declarations=extension.model_auth;
   assert.deepEqual(declarations.map(item=>[item.id,item.authentication]),[['siwc','chat_gpt'],['codex','chat_gpt_oauth']]);
   assert.equal(declarations[0].flow.callback.path,'/auth/callback');
   assert.equal(declarations[1].flow.callback.port,1455);

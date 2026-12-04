@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "claude-auth",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Sign in to use Claude models",
   "license": "MIT",
   "extensions": {
@@ -9,6 +9,7 @@
       "api_version": "v1",
       "scope": "host",
       "actions": [
+        "models.provide",
         "models.authenticate",
         "credentials.inspect"
       ],
@@ -32,6 +33,55 @@
       },
       "category": "data",
       "tint": "teal",
+      "model_providers": [
+        {
+          "id": "claude-oauth",
+          "name": "Claude OAuth",
+          "locales": {
+            "en": "Claude OAuth",
+            "ja": "Claude OAuth",
+            "ru": "Claude OAuth",
+            "fr": "Claude OAuth",
+            "zh-TW": "Claude OAuth",
+            "pt-BR": "Claude OAuth",
+            "es": "Claude OAuth",
+            "ko": "Claude OAuth",
+            "de": "Claude OAuth"
+          },
+          "logo": "icons/providers/anthropic.svg",
+          "description": null,
+          "homepage": null,
+          "key_url": null,
+          "badge": null,
+          "brand": "claude",
+          "brand_display": {
+            "label": "Claude",
+            "locales": {
+              "zh-CN": "Claude"
+            }
+          },
+          "offered": true,
+          "routes": [
+            {
+              "protocol": "anthropic",
+              "endpoint": "https://api.anthropic.com",
+              "region": null,
+              "product": null
+            }
+          ],
+          "auth": {
+            "kind": "builtin",
+            "data": {
+              "authentication": "claude_oauth"
+            }
+          },
+          "models": {
+            "kind": "discover"
+          },
+          "policies": [],
+          "products": []
+        }
+      ],
       "model_auth": [
         {
           "id": "subscription",

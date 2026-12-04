@@ -1,3 +1,7 @@
+## 0.1.7
+
+- Declare ChatGPT OAuth and ChatGPT SIWC model provider presets directly in the plugin
+
 ## 0.1.6
 
 - Normalize SIWC refresh timestamps to milliseconds without changing token lifetimes

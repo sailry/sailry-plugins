@@ -1,3 +1,7 @@
+## 0.1.6
+
+- Declare the Claude OAuth model provider preset directly in the plugin
+
 ## 0.1.5
 
 - Preserve the provider token's real expiration time; the host controls refresh timing
