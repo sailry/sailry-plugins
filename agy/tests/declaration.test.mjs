@@ -9,15 +9,20 @@ const [adapter] = extension.model_adapters;
 const [provider] = extension.model_providers;
 const file = name => program.files.find(entry => entry.path === name).content;
 
-test('declares one program and no script', () => {
+test('declares ACP and usage programs with desktop usage views', () => {
   assert.deepEqual(extension.actions, ['models.provide', 'process.run']);
-  assert.equal(extension.programs.length, 1);
+  assert.equal(extension.programs.length, 2);
   assert.equal(program.command, 'agy');
   assert.equal(program.args[0], 'acp');
+  assert.equal(extension.programs[1].id, 'usage');
+  assert.equal(extension.programs[1].command, 'agy');
   assert.equal(adapter.script, undefined);
   assert.equal(extension.host, undefined);
   assert.equal(adapter.acp.program, program.id);
   assert.equal(provider.adapter, adapter.id);
+  assert.equal(extension.desktop.ui_entry, 'dev.sailry.platform/desktop/footer.js');
+  assert.deepEqual(extension.ui.map(item => item.id), ['usage', 'provider_usage']);
+  assert.ok(extension.ui.every(item => item.icon === 'gauge'));
 });
 
 test('keeps the profile and traffic of agy', () => {
@@ -74,7 +79,7 @@ test('declares the vendor differences', () => {
 
 test('warns before a channel is added', () => {
   // The channel has no sign-in, so the preset carries the warning.
-  assert.equal(manifest.version, '0.1.6');
+  assert.equal(manifest.version, '0.1.7');
   assert.equal(extension.model_auth, undefined);
   assert.match(provider.warning.text, /your own account/);
   assert.deepEqual(Object.keys(provider.warning.locales).sort(), ['de', 'es', 'fr', 'ja', 'ko', 'pt-BR', 'ru', 'zh-CN', 'zh-TW']);

@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.7
+
+- Query and display Antigravity account usage directly from the plugin in Models settings and the conversation footer.
+
 ## 0.1.6
 
 - The model now requests tools listed by the host even though its built-in tools are disabled.
