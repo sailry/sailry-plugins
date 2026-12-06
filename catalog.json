@@ -140,7 +140,7 @@
       "manifest": {
         "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         "name": "agy",
-        "version": "0.1.7",
+        "version": "0.1.8",
         "description": "Antigravity models through the installed agy CLI",
         "homepage": "https://antigravity.google",
         "license": "MIT",
@@ -232,7 +232,7 @@
                     "high": "-high",
                     "xhigh": "-xhigh"
                   },
-                  "replay_bytes": 114688,
+                  "replay_bytes": 786432,
                   "concurrency": 8,
                   "sign_in": "Run agy in a terminal and sign in, then try again",
                   "failure_markers": [
@@ -322,6 +322,18 @@
         "process.run"
       ],
       "versions": [
+        {
+          "version": "0.1.8",
+          "commit": "17aad5e15fc6f87666eb2b547e46fe7f0ead6fa3",
+          "api_version": "v1",
+          "min_sailry_version": "0.2.12",
+          "release_notes": {
+            "text": "- Raise `replay_bytes` from 112 KiB to 768 KiB to avoid premature compaction when resuming sessions after a disconnect or cancel.",
+            "locales": {
+              "zh-CN": "- 将 `replay_bytes` 从 112 KiB 提升至 768 KiB，避免断线重连或取消后过早触发上下文压缩。"
+            }
+          }
+        },
         {
           "version": "0.1.7",
           "commit": "c0615fb43b7a6d17ea301b004be21700f0e5aaf3",
@@ -476,9 +488,9 @@
         }
       ],
       "release_notes": {
-        "text": "- Query and display Antigravity account usage directly from the plugin in Models settings and the conversation footer.",
+        "text": "- Raise `replay_bytes` from 112 KiB to 768 KiB to avoid premature compaction when resuming sessions after a disconnect or cancel.",
         "locales": {
-          "zh-CN": "- 由插件自身查询并展示 Antigravity 账号用量（支持模型设置页与会话底部用量栏）。"
+          "zh-CN": "- 将 `replay_bytes` 从 112 KiB 提升至 768 KiB，避免断线重连或取消后过早触发上下文压缩。"
         }
       }
     },
