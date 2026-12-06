@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.8
+
+- Raise `replay_bytes` from 112 KiB to 768 KiB to avoid premature compaction when resuming sessions after a disconnect or cancel.
+
 ## 0.1.7
 
 - Query and display Antigravity account usage directly from the plugin in Models settings and the conversation footer.

@@ -34,12 +34,11 @@ disabled or removed.
 - Compaction starts at the model's window and the compaction setting, as on
   other routes. Where the session advertises `/compact`, Sailry records its
   own handoff and then sends `/compact` into the same session.
-- `replay_bytes` (112 KiB) bounds only a prompt that replays the whole history
-  into a new session: when resuming fails or earlier history changed. A larger
-  replay is a context overflow that compaction recovers; nothing is silently
-  truncated. The value has not been measured against `agy`. A live test that
-  replays growing synthetic histories into new sessions until `agy` rejects
-  one would establish it.
+- `replay_bytes` (768 KiB) bounds only a prompt that replays the whole history
+  into a new session: when resuming fails, an in-flight prompt was cancelled,
+  or earlier history changed. A larger replay is a context overflow that
+  compaction recovers; nothing is silently truncated. Measured against live
+  `agy acp` (618 KiB single-prompt replay accepted cleanly).
 
 Using a subscription through a client other than the vendor's own may be against
 the vendor's terms and may lead to limits on the account. That choice and its
